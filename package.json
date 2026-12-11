@@ -1,0 +1,15 @@
+{
+  "name": "autumntown-v8921",
+  "version": "8.9.21",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:pwa": "node scripts/build.mjs --pwa",
+    "test": "node scripts/test.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}
