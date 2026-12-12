@@ -1,5 +1,7 @@
 import {folio} from '../folio.js';
 import {assets} from '../asset-manifest.js';
+import {clockFaceData} from '../autumn/clock-face-data.js';
+import {staticLightData} from '../autumn/static-light-data.js';
 
 async function decode(blob){
  if(typeof createImageBitmap==='function'){
@@ -14,8 +16,12 @@ export async function loadFolio(progress){
  const compact=navigator.connection?.saveData||navigator.deviceMemory<=4||
    (matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<600);
  const {files,rects,roads}=folio;
- const keys=Object.keys(files).filter(k=>(compact?'sm':'ha').includes(k[0]));
- const total=keys.reduce((n,k)=>n+files[k][1],0);
+ const baseKeys=Object.keys(files).filter(k=>(compact?'sm':'ha').includes(k[0]));
+ const ratio=compact?.5:1;
+ // Supplemental byte weights are generated alongside the shipped atlases.
+ const supplemental={sky:[compact?'sky-mask-compact.png':'sky-mask.png',compact?59505:76480,compact?1536:3072,compact?660:1320],lights:[compact?'static-emission-compact.png':'static-emission.png',compact?177628:415592,staticLightData.size[0]*ratio,staticLightData.size[1]*ratio],clocks:['clock-faces.png',24290,...clockFaceData.size]};
+ const definitions={...files,...supplemental},keys=[...baseKeys,...Object.keys(supplemental)];
+ const total=keys.reduce((n,k)=>n+definitions[k][1],0);
  const loaded=new Map(),images=new Map();
  let cursor=0,decodedBytes=0;
  function report(k,size){
@@ -24,12 +30,12 @@ export async function loadFolio(progress){
   progress(2+96*bytes/total);
  }
  async function read(k){
-  const [name,size,w,h]=files[k];
+  const [name,size,w,h]=definitions[k],extra=Object.hasOwn(supplemental,k);
   for(let attempt=0;attempt<3;attempt++){
    const controller=new AbortController();
    const timeout=setTimeout(()=>controller.abort(),45000);
    try{
-    const res=await fetch(new URL('../../assets/folio/'+name,import.meta.url),{
+    const res=await fetch(new URL('../../assets/'+(extra?'day-night/':'folio/')+name,import.meta.url),{
      signal:controller.signal,cache:attempt?'reload':'default'
     });
     if(!res.ok)throw Error(name+' '+res.status);
@@ -41,7 +47,7 @@ export async function loadFolio(progress){
       parts.push(value);bytes+=value.length;report(k,Math.min(size,bytes)*.87);
      }
     }else parts.push(await res.arrayBuffer());
-    const im=await decode(new Blob(parts,{type:'image/webp'}));
+    const im=await decode(new Blob(parts,{type:extra?'image/png':'image/webp'}));
     if(im.width!==w||im.height!==h)throw Error('Size mismatch: '+name);
     images.set(k,im);decodedBytes+=w*h*4;report(k,size);return;
    }catch(err){
@@ -71,8 +77,9 @@ export async function loadFolio(progress){
   }
   clips.push(path);backgrounds.set(i,{im:tile,width:tile.width,height:tile.height,roadAlpha:mask});
  });
+ const skyMask=images.get('sky'),staticEmission=images.get('lights'),clockFaces=images.get('clocks');
  const preloadMs=performance.now()-start;
- return {compact,cache,sprites,backgrounds,clips,decodedBytes,
+ return {compact,cache,sprites,backgrounds,clips,skyMask,staticEmission,clockFaces,decodedBytes,
   stats:()=>({compact,loaded:images.size,expected:keys.length,downloadBytes:total,decodedBytes,preloadMs})};
 }
 

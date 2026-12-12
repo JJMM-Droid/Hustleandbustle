@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "秋日小镇 AutumnTown",
+  "name": "秋日小镇 AutumnTown — Day & Night Edition",
   "short_name": "秋日小镇",
   "start_url": "./",
   "scope": "./",
@@ -21,6 +21,6 @@
       "purpose": "any"
     }
   ],
-  "description": "秋季连续互动绘本小镇",
+  "description": "秋日小镇 V9.1.0 · 14个场景 · 每4分钟完整昼夜循环",
   "orientation": "any"
 }

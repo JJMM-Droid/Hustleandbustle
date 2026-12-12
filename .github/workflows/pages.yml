@@ -1,4 +1,4 @@
-name: Deploy AutumnTown V9.0.0
+name: Deploy AutumnTown V9.1.0 — Day & Night Edition
 on:
   push:
     branches: [main]

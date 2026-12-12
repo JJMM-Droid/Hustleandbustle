@@ -1,23 +1,49 @@
-# 秋日小镇 V9.0.0
+# AutumnTown V9.1.0 — Day & Night Edition
 
-本版根据 V8.9.21 的 14 个场景制作，保留 480 个对象的交互数据、原有故事和存档格式。线上模式默认不注册新的 Service Worker。
+秋日小镇 · 昼夜四季光影版（秋季绘本场景，未新增春夏冬季素材）
+
+以 V9.0.0 GitHub 运行工程为基线，使用 V8.9.21 美术母版补充光照遮罩。保留 14 个场景、480 个交互入口、原故事数据、617 个图集区域以及原 40 个 WebP 文件。
+
+## 如何运行
+
+需要 Node.js 22.15 或更高版本，无第三方 npm 运行依赖。
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm start
+```
+
+打开 `http://127.0.0.1:8000/`。`npm test` 结束时已经生成线上版 `dist/`。也可以单独执行 `npm run build` 后启动。不要双击 HTML（ES Module 需要 HTTP/HTTPS）。
+
+## 操作
+
+- 默认游戏时间 08:00；现实 240 秒 = 游戏 24 小时，1 秒 = 游戏 6 分钟。隐藏浏览器页面或暂停时停止世界时钟，不补算后台时间。
+- 右上角显示当前世界时间与全天进度，点击 `⋯` 可展开时间滑块、暂停/继续、存档导出/导入。时间跳转不改变人物故事速度，不补播历史报时。
+- 点击灯具进行原交互；展开右上角设置后，当前已选光源可设自动、强制开启或强制关闭。纯灯具按点击切换照明；机械窗、车辆、功能设备原有动作保持独立。自动照明不增加发现进度。功能性设备跟随自身工作状态。
+- 拖动或滚动地图移动视口；原有场景、故事队伍、Niko 探索继续保留。旧存档可导入，旧版没有世界时间时从08:00开始。
 
 ## 部署
 
-- 已经通过 GitHub 连接 Cloudflare Pages 时，解压后将本包内容放到仓库根目录，保留 .github 文件夹。构建命令为 npm run build，输出目录为 dist，使用 Node.js 22.15 或更高版本。首次部署后如看到旧封面，请强制刷新并确认生产分支已更新。
-- GitHub Pages 可用随附的 .github/workflows/pages.yml，在仓库 Pages 设置中选择 GitHub Actions。
-- 手动上传到 Cloudflare Pages 请使用单独提供的 Cloudflare 压缩包，入口 index.html 就在压缩包根目录。
-- 本地验证可执行 npm test，再执行 npm start。浏览器需要通过 HTTP 或 HTTPS 打开，直接双击 HTML 无法加载模块。
-- 更新已有仓库时可先保留原版美术素材备份。旧版单独的 PNG 不再参与默认场景渲染。打包好的图集及索引在本工程中，重新制作图集需要保留原始素材。
+- GitHub Pages：解压源代码包到仓库根目录，保留 `.github/`。Settings → Pages → Source 选择 GitHub Actions。工作流会自动执行测试、构建和部署 `dist/`。
+- Cloudflare Pages（GitHub 连接）：构建命令 `npm run build`，构建输出目录 `dist`，Node.js 22.15+。
+- Cloudflare Pages（Direct Upload）：上传同批交付的 `Cloudflare-Pages.zip`，其 `index.html` 位于压缩包根目录。不要直接上传源码压缩包作为静态站点。
+- 默认线上版不会新注册 Service Worker；保留原有退役旧 Worker 机制。需要 PWA 时执行 `npm run build:pwa` 后部署 `dist/`。缓存 namespace 故意沿用旧标识，内容哈希会更新版本，以便同 scope 的旧 PWA 缓存迁移并避免无谓残留；存档 schema/edition 也保留兼容标识。
 
-## 渲染
+## 光照与性能
 
-启动时只选择一种分辨率。手机触屏短边小于 600 CSS 像素、启用省流量或浏览器报告内存不超过 4 GB 时使用轻量版。14 张背景和 6 张透明图集全部解码后进入，拖动时不再等待素材。轻量版约 5.19 MB，高清版约 8.03 MB，均未计算封面、代码和页面。图片按 RGBA 估算分别约占 96 MB 和 199 MB，浏览器、画布及 GPU 另计。
+统一世界时钟驱动自然光、41 个静态交互光源、78 个背景玻璃选区、22 个内置灯具、28 个移动光源；5 个钟表动态指针，30 个功能设备工作照明。55 个室内区域、13 个保守实体阻挡、4 个岸边反射来源以及原有 5 只水鸟倒影。自动整点视觉报时 07:00–22:00，不添加声音。遮罩及灯光属于绘本艺术近似，不是完整物理光线追踪。
 
-图集与道路遮挡数据对应 site/code/folio.js 和 site/assets/folio/ 下带哈希的 WebP，更新时需一起替换。载入进度由资源字节、图片解码与首帧准备情况计算。封面位于 site/assets/cover.webp。默认关闭额外材质光照，保留原有材质开关及贴图。画布按屏幕尺寸设定像素上限，拖动时每个显示帧合并处理输入，静止时降低绘制频率。
+高清档 23 张场景/图集文件合计 8,551,002 字节，轻量档 5,447,297 字节（不含封面、页面和代码）。由图像尺寸估算 RGBA 解码内存分别约 210.0 MiB、96.7 MiB；不含 Canvas、浏览器和 GPU 内存。实际性能因设备而异，未获得真实终端帧率。
 
-## 验证
+## 验收状态
 
-npm test 包含在线与 PWA 构建、缓存迁移、子目录部署和图片索引检查。额外测试可先安装 Python Playwright，然后在工程根目录设置 CHROMIUM_PATH 为本地 Chromium 路径并运行 python tests/town.py。
+`npm test` 全部通过，包含 Stage 1–6 的专项单元测试、在线/PWA 构建、缓存迁移、617 个图集区域及 Stage 7 的实际 runtime.js 执行测试（记录式 DOM/Canvas 测试替身）。后者覆盖桌面112个场景时段、手机224个视口、两档各13处接缝与480条交互调用；模拟时钟完成3个240秒循环并验证存档、午夜及前后台暂停。
 
-本地无头 Chromium 在 1366 × 768 窗口、加载后等待 1.5 秒、120 个刷新周期内每次派发两个同方向 75 像素滚轮事件、走到第 60 帧后反向的单次对照中，刷新间隔中位数由 44.6 ms 降至 16.4 ms，第 95 百分位由 147.0 ms 降至 25.3 ms。有待加载场景图的采样点由 106 个降至 0 个。此结果只代表该测试环境。实际帧率和首屏时间随终端与网络变化。
+**重要：当前执行环境的 Chromium 本地 HTTP 导航返回 ERR_BLOCKED_BY_ADMINISTRATOR，未完成真实浏览器动态视觉验收、112张实际截图、真实240秒长跑和实际手机性能测试。** 本版是完成代码与自动化测试的发布候选交付，不等同于已完成全部实机验收。参见 `docs/RELEASE-VALIDATION.md`。允许本地导航的电脑可执行 `python tests/day-night-browser.py` 和 `python tests/day-night-visual.py`（需安装 Playwright / Chromium；可设置 CHROMIUM_PATH）。后者自动保存每种设备档112张实际截图及亮度统计，仍需人工逐张检查。
+
+## 美术重建
+
+`site/assets/day-night/` 包含生成好的遮罩及钟面图集，无需另外获取资源即可运行。重新生成需解压原附件 `AutumnTown_V8.9.21_Complete_Source.zip`，向 `scripts/build-sky-masks.py`、`scripts/build-static-lights.py`、`scripts/build-clock-faces.py` 传入其中 `standalone_source` 的路径。需要 Python、Pillow、NumPy、CairoSVG。重建后应同步核对 `folio-loader.js` 的新增 PNG 字节权重及离线清单。原始 104 MB 美术母版不重复包含在本次运行源码包中。
+
+详见 `docs/DAY-NIGHT-ROADMAP.md`（各阶段实施记录）、`docs/light-audit-v9.1.csv`（480个入口登记审计）、`docs/RELEASE-VALIDATION.md`（最终验收及限制）。

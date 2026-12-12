@@ -1,9 +1,10 @@
-export function drawLake(ctx, data, cameraX, view, t, objects, position, states, sprite) {
- const d=data.a6;if(!d||cameraX+view<d.lakeOrigin||cameraX>d.lakeOrigin+1536)return;
+import {clipLake,drawWaterLight} from './water-light.js';
+export function drawLake(ctx, data, cameraX, view, t, objects, position, states, sprite, light=null) {
+ const d=data.a6;if(!d||cameraX+view<d.lakeOrigin||cameraX>d.lakeOrigin+1536)return [];
  const ox=d.lakeOrigin-cameraX;
- ctx.save();ctx.translate(ox,0);const path=new Path2D(d.lakePath);ctx.clip(path);
- const land=new Path2D();land.rect(0,0,1536,1024);land.moveTo(1098,604);land.lineTo(1273,551);land.lineTo(1519,600);land.lineTo(1519,795);land.lineTo(1098,795);land.closePath();ctx.clip(land,'evenodd');
+ ctx.save();ctx.translate(ox,0);clipLake(ctx,d);
  const calm=states.get('a14-25')===true;const speed=calm?0:t;
+ const reflections=light?drawWaterLight(ctx,light.sample,light.env,light.sources,d.lakeOrigin,t,calm,light.compact):[];
  // Fixed world-coordinate water bands, continuous at the page seam. Fine wavelets never replace the lake base.
  for(let i=0;i<76;i++){
   const xx=595+((i*73.37+speed*(2+i%4))%950),yy=472+(i*37.13)%242;
@@ -20,5 +21,5 @@ export function drawLake(ctx, data, cameraX, view, t, objects, position, states,
   const tail=q.x+q.w*(q.dir===1?.13:.87),dir=q.dir;
   for(let j=0;j<3;j++){const r=(speed*7+j*8)%24+4;ctx.strokeStyle=`rgba(216,231,223,${.23-j*.05})`;ctx.beginPath();ctx.moveTo(tail-dir*r,base+2+j*2);ctx.quadraticCurveTo(tail-dir*(r+10),base+4+j*3,tail-dir*(r+19),base+1+j*3);ctx.stroke();}
  }
- ctx.restore();
+ ctx.restore();return reflections;
 }

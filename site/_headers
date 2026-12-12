@@ -25,3 +25,6 @@
   Cache-Control: no-cache
 /assets/cover.webp
   Cache-Control: public, max-age=86400
+
+/assets/day-night/*
+  Cache-Control: no-cache

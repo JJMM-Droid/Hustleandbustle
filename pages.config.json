@@ -201,6 +201,7 @@
     "code/asset-manifest.js",
     "code/autumn-entry.js",
     "code/autumn/data.js",
+    "code/autumn/day-night.js",
     "code/autumn/lake.js",
     "code/autumn/runtime.js",
     "code/autumn/story.js",
@@ -209,6 +210,20 @@
     "code/folio.js",
     "code/runtime/folio-loader.js",
     "code/runtime/resources.js",
-    "manifest.webmanifest"
+    "manifest.webmanifest",
+    "code/autumn/environment.js",
+    "code/autumn/environment-zones.js",
+    "assets/day-night/sky-mask.png",
+    "assets/day-night/sky-mask-compact.png",
+    "code/autumn/lighting.js",
+    "code/autumn/static-light-data.js",
+    "assets/day-night/static-emission.png",
+    "assets/day-night/static-emission-compact.png",
+    "code/autumn/mobile-lighting.js",
+    "code/autumn/time-devices.js",
+    "code/autumn/fine-lighting.js",
+    "code/autumn/water-light.js",
+    "code/autumn/clock-face-data.js",
+    "assets/day-night/clock-faces.png"
   ]
 }
