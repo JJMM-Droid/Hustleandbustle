@@ -1,1 +1,33 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>秋日小镇 · AutumnTown V8.9.21</title><link rel="stylesheet" href="./assets/style.css"><!-- pages-mode --></head><body><div id="boot"><h1>秋日小镇</h1><p>正在准备秋日漫游 · 拖动探索，点击互动</p></div><button hidden id="worldmode" tabindex="-1" aria-hidden="true"></button><script type="module" src="./assets/app.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe8bd">
+<title>秋日小镇 · Autumn Town</title>
+<link rel="preload" as="image" href="./assets/cover.webp" fetchpriority="high">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="modulepreload" href="./code/folio.js">
+<link rel="modulepreload" href="./code/autumn/runtime.js">
+<link rel="modulepreload" href="./code/autumn/data.js">
+<!-- pages-mode -->
+</head>
+<body>
+<main id="boot">
+ <section>
+  <div class="edition" lang="en">AUTUMN TOWN</div>
+  <h1>秋日小镇</h1>
+  <div id="meter" role="progressbar" aria-label="绘本载入进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ink"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#bc451d" d="M2 27C9 24 1 8 30 3 21 12 32 29 2 27Z"/><path d="M1 30Q11 19 23 10M9 22l2-7m3 3 6-1" stroke="#f6b454" stroke-width="1.6" fill="none"/></svg></div></div>
+  <div class="caption"><span id="phase">正在翻开绘本</span><span id="percent">0%</span></div>
+  <button id="retry" hidden onclick="location.reload()">重新载入</button>
+ </section>
+</main>
+<button hidden id="worldmode" tabindex="-1" aria-hidden="true"></button>
+<script type="module">
+import('./code/autumn-entry.js').then(m=>m.start()).catch(e=>{
+ console.error(e);
+ document.getElementById('phase').textContent='绘本未能载入，请检查网络';
+ document.getElementById('retry').hidden=false;
+});
+</script>
+</body></html>

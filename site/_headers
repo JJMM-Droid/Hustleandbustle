@@ -18,5 +18,10 @@
 
 /code/*
   Cache-Control: no-cache
-/assets/*
+
+/assets/folio/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/style.css
   Cache-Control: no-cache
+/assets/cover.webp
+  Cache-Control: public, max-age=86400

@@ -1,4 +1,4 @@
-name: Deploy AutumnTown V8.9.21
+name: Deploy AutumnTown V9.0.0
 on:
   push:
     branches: [main]

@@ -1,2 +1,21 @@
 html,body{width:100%;height:100%;margin:0!important;overflow:hidden!important;overscroll-behavior:none;background:#102a48;}*{box-sizing:border-box}#creative-credit{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(15px,env(safe-area-inset-bottom));z-index:2147483647;pointer-events:none;user-select:none;font:500 clamp(11px,1.05vw,15px)/1.4 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.055em;color:rgba(255,247,228,.84);text-shadow:0 1px 3px #06121c,0 0 9px #0c1c24;white-space:nowrap;}html,body{background:#a8bca9}#worldmode,#openautumn{display:none!important}#autumntown{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#a8bca9!important}#autumntown .au-head,#autumntown .au-toolbar,#autumntown #auRange,#autumntown .au-side,#autumntown .au-status,#autumntown footer{display:none!important}#autumntown .au-layout,#autumntown .au-stage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0!important;display:block!important;border:0!important;border-radius:0!important;overflow:hidden!important}#autumntown #auCanvas{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:contain!important;outline:none!important;touch-action:none!important}#autumntown #creative-credit{color:rgba(255,250,232,.95);text-shadow:0 1px 3px #514535,0 0 8px #514535}
-#boot{position:fixed;inset:0;display:grid;place-content:center;text-align:center;color:#405748;font-family:system-ui} #boot[hidden]{display:none}
+
+#boot{position:fixed;inset:0;z-index:10;background:#ffe9c2 url(cover.webp) center center/cover no-repeat;text-align:center;color:#73361f;font-family:system-ui,"PingFang SC",sans-serif;transition:opacity .32s}
+#boot section{position:absolute;top:26%;left:50%;transform:translate(-50%,-50%);width:max-content;text-shadow:0 1px 3px #fff3d1}
+.edition{display:flex;align-items:center;justify-content:center;gap:1em;letter-spacing:.32em;font: bold clamp(10px,1.55vh,17px) Georgia,serif;color:#994724}
+.edition:before,.edition:after{content:"";width:2.8em;height:1px;background:currentColor}
+#boot h1{margin:.04em 0 .32em;font:900 min(14vw,10.6vh,124px)/1.32 "STKaiti","Kaiti SC",KaiTi,"Noto Serif CJK SC",serif;letter-spacing:.085em;padding-left:.085em;color:#75321e;text-shadow:0 .035em #ffce81,0 0 .2em #ffedcc}
+#meter,.caption{width:min(64vw,38vh,420px);margin:auto}
+#meter{height:clamp(6px,1vh,10px);background:#d6ad76aa;box-shadow:inset 0 1px 2px #87533155,0 1px #fff2cd;border-radius:20px}
+#ink{position:relative;width:0;height:100%;background:linear-gradient(90deg,#eda038,#c3481d);border-radius:inherit}
+#ink svg{position:absolute;right:0;top:50%;width:clamp(19px,3.5vh,36px);transform-origin:center;right:-.05em;translate:50% -52%;animation:rock 1.7s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.caption{display:flex;justify-content:space-between;margin-top:1.45vh;font-size:clamp(12px,1.72vh,19px);font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#retry{margin-top:8px;background:#883418;color:white;border:none;border-radius:22px;padding:8px 16px;cursor:pointer}
+#autumntown.waiting,#autumntown.waiting::backdrop{opacity:0}
+#autumntown{transition:opacity .32s}
+@media(min-aspect-ratio:19/10){#boot{background-size:100% 100%}}
+@media(max-aspect-ratio:3/4){#boot section{top:25%}#boot h1{font-size:min(15vw,10vh);margin:.12em 0 .47em}.edition{font-size:min(3.1vw,1.65vh)}.caption{font-size:min(3.55vw,1.85vh)}}
+@media(max-height:490px){#boot section{top:25%}.caption{font-size:11px}#meter,.caption{width:180px}.edition{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#ink svg{animation:none}#boot,#ink,#autumntown{transition:none}}
+#autumntown::backdrop{background:transparent!important}

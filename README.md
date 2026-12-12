@@ -1,25 +1,23 @@
-# 秋日小镇 AutumnTown V8.9.21 — GitHub / Cloudflare Pages
+# 秋日小镇 V9.0.0
 
-基于用户提供的 GitHub-Cloudflare-Pages-Web-Template-v1.0，默认 online 模式。原 V8.9.21 的 14 个连续场景、480 个登记入口、22 个故事演员、Niko、交通、湖面、署名及全屏纯净模式保留。无 npm 运行时第三方依赖，原 PNG 逐文件保留。将原单 HTML 内联 importmap 与 Base64 解包为相对路径外置模块和 PNG，避免单文件过大。
+本版根据 V8.9.21 的 14 个场景制作，保留 480 个对象的交互数据、原有故事和存档格式。线上模式默认不注册新的 Service Worker。
 
-## GitHub Pages（推荐）
-1. 将仓库 ZIP 解压，将**全部内容**提交至 GitHub 仓库的 `main`，包含隐藏目录 `.github/`。不要把 ZIP 本身当作网站入口。GitHub 网页上传可能遗漏隐藏文件，优先使用 GitHub Desktop 或 Git。
-2. Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。
-3. Actions 运行 `Deploy AutumnTown V8.9.21`（push main 自动触发，也支持手动运行）。成功后在 Settings → Pages 查看实际地址。支持仓库子路径，不写死用户名或域名。
+## 部署
 
-```sh
-# 在解压后的目录，且已安装 Git/Node 22.15+ 时
-npm ci --ignore-scripts
-npm test
-npm start
-# 如创建空远程仓库后，按实际 URL 使用 git remote add origin ...
-```
+- 已经通过 GitHub 连接 Cloudflare Pages 时，解压后将本包内容放到仓库根目录，保留 .github 文件夹。构建命令为 npm run build，输出目录为 dist，使用 Node.js 22.15 或更高版本。首次部署后如看到旧封面，请强制刷新并确认生产分支已更新。
+- GitHub Pages 可用随附的 .github/workflows/pages.yml，在仓库 Pages 设置中选择 GitHub Actions。
+- 手动上传到 Cloudflare Pages 请使用单独提供的 Cloudflare 压缩包，入口 index.html 就在压缩包根目录。
+- 本地验证可执行 npm test，再执行 npm start。浏览器需要通过 HTTP 或 HTTPS 打开，直接双击 HTML 无法加载模块。
+- 更新已有仓库时可先保留原版美术素材备份。旧版单独的 PNG 不再参与默认场景渲染。打包好的图集及索引在本工程中，重新制作图集需要保留原始素材。
 
-## Cloudflare Pages（同仓库）
-选择连接 GitHub 仓库，Production branch `main`，Framework preset `None`，Build command `npm run build`，Build output directory `dist`，Root directory 留空，Node 22。也可直接上传另附的 `AutumnTown_V8.9.21_Cloudflare_Direct.zip`（其根部是 index.html），无须构建。Pages 的 `_headers` 对未加哈希的资源设置重新验证。GitHub Pages 不读取 Cloudflare 专用 `_headers`。
+## 渲染
 
-## 在线/PWA
-默认 online，无新 Service Worker 注册；同 scope 的既有旧 sw.js 按模板安全退役。只有需要离线时才在 pages.config.json 将 mode 改为 pwa，再 `npm test` 并发布。PWA 清单含全部原始运行资源，体积较大，设备首次安装与真实离线性能仍待实测。网页版仍使用原引擎操作：鼠标拖动、滚轮、方向键、点击；现代触控浏览器支持 Pointer Events。保持原纯净 UI 与原署名，未加入小红书平台 API。
+启动时只选择一种分辨率。手机触屏短边小于 600 CSS 像素、启用省流量或浏览器报告内存不超过 4 GB 时使用轻量版。14 张背景和 6 张透明图集全部解码后进入，拖动时不再等待素材。轻量版约 5.19 MB，高清版约 8.03 MB，均未计算封面、代码和页面。图片按 RGBA 估算分别约占 96 MB 和 199 MB，浏览器、画布及 GPU 另计。
 
-## 验证边界
-本地 npm ci/test 已通过，包含根路径与子路径的模拟 Worker 测试。当前沙箱浏览器不允许访问本地 HTTP 或测试域名，因此业务运行测试以离线注入本地文件的测试脚手架完成：14 场景访问、480 API 激活、22 故事演员、0 页面异常及运行资源错误。不是实际 GitHub 或 Cloudflare 发布验证，不是全部真实鼠标点击验收。部署后检查网络 404、子路径、触控、缓存及真机性能。未登录用户账户或创建远程仓库。原 V8.9.21 的遗留验收限制仍然适用。
+图集与道路遮挡数据对应 site/code/folio.js 和 site/assets/folio/ 下带哈希的 WebP，更新时需一起替换。载入进度由资源字节、图片解码与首帧准备情况计算。封面位于 site/assets/cover.webp。默认关闭额外材质光照，保留原有材质开关及贴图。画布按屏幕尺寸设定像素上限，拖动时每个显示帧合并处理输入，静止时降低绘制频率。
+
+## 验证
+
+npm test 包含在线与 PWA 构建、缓存迁移、子目录部署和图片索引检查。额外测试可先安装 Python Playwright，然后在工程根目录设置 CHROMIUM_PATH 为本地 Chromium 路径并运行 python tests/town.py。
+
+本地无头 Chromium 在 1366 × 768 窗口、加载后等待 1.5 秒、120 个刷新周期内每次派发两个同方向 75 像素滚轮事件、走到第 60 帧后反向的单次对照中，刷新间隔中位数由 44.6 ms 降至 16.4 ms，第 95 百分位由 147.0 ms 降至 25.3 ms。有待加载场景图的采样点由 106 个降至 0 个。此结果只代表该测试环境。实际帧率和首屏时间随终端与网络变化。
