@@ -12,6 +12,7 @@ export function environmentAt(sample){
  const n=1-sample.ambient, deep=clamp(n/.68),tw=sample.twilight;
  const outdoor=[1-.60*deep,1-.51*deep-.09*tw,1-.33*deep-.18*tw];
  const interiors={home:[1-.43*deep,1-.44*deep-.04*tw,1-.40*deep-.08*tw],shop:[1-.49*deep,1-.49*deep-.04*tw,1-.43*deep-.08*tw],public:[1-.52*deep,1-.49*deep-.04*tw,1-.40*deep-.08*tw],service:[1-.54*deep,1-.51*deep-.04*tw,1-.40*deep-.07*tw]};
+ interiors.nightshop=interiors.shop;
  // Preserve exact original white-day rendering from 08:00 to 16:00.
  const skyAlpha=clamp(deep*1.45+tw*.58), night=smooth((deep-.45)/.55);
  const dawn=sample.hour<12;
@@ -57,8 +58,8 @@ export function createEnvironment(mask){
   const w=Math.ceil(view/2),h=H/2;
   if(size(field,w,h))fieldKey='';
   const key=`${x}:${view}:${env.outdoor}:${Object.values(env.interiors).flat()}:${sample?.minute}:${JSON.stringify(pools)}`;
-  if(fieldKey!==key){fc.setTransform(w/view,0,0,h/H,0,0);fc.fillStyle=rgb(env.outdoor.map(v=>v*255));fc.fillRect(0,0,view,H);for(const [l,t,r,b,type] of visibleRoomZones(x,view)){const room=env.interiors[type],power=sample?scheduledLight(type,sample.minute)*.64:0;
- fc.fillStyle=rgb(mix(room,[.97,.88,.72],power).map(v=>v*255));fc.fillRect(l,t,r,b);}
+  if(fieldKey!==key){fc.setTransform(w/view,0,0,h/H,0,0);fc.fillStyle=rgb(env.outdoor.map(v=>v*255));fc.fillRect(0,0,view,H);for(const [l,t,r,b,type] of visibleRoomZones(x,view)){const room=env.interiors[type],power=sample?scheduledLight(type,sample.minute)*(type==='nightshop'?.96:.64):0;
+ fc.fillStyle=rgb(mix(room,type==='nightshop'?[1,.96,.86]:[.97,.88,.72],power).map(v=>v*255));fc.fillRect(l,t,r,b);}
  const accent=sample?twilightAccent(sample):null;if(accent?.strength){fc.save();fc.globalCompositeOperation='screen';const g=fc.createLinearGradient(0,0,0,H*.75);g.addColorStop(0,`rgba(${accent.color.join(',')},${accent.strength})`);g.addColorStop(1,`rgba(${accent.color.join(',')},0)`);fc.fillStyle=g;fc.fillRect(0,0,view,H);fc.restore();}
  for(const pool of pools){if(pool.beam){fc.save();clipLightRegion(fc,lightRegion(pool.x,pool.y,x,view),view);fc.globalCompositeOperation='screen';drawSoftBeam(fc,pool.x,pool.y,pool.tx,pool.ty,pool.width,pool.strength);fc.restore();}else drawSoftPool(fc,pool,view,x);}fieldKey=key;}
   c.save();c.globalCompositeOperation='multiply';c.drawImage(field,0,0,view,H);c.restore();

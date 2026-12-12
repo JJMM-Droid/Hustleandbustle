@@ -19,7 +19,7 @@ export async function loadFolio(progress){
  const baseKeys=Object.keys(files).filter(k=>(compact?'sm':'ha').includes(k[0]));
  const ratio=compact?.5:1;
  // Supplemental byte weights are generated alongside the shipped atlases.
- const supplemental={sky:[compact?'sky-mask-compact.png':'sky-mask.png',compact?59505:76480,compact?1536:3072,compact?660:1320],lights:[compact?'static-emission-compact.png':'static-emission.png',compact?177628:415592,staticLightData.size[0]*ratio,staticLightData.size[1]*ratio],clocks:['clock-faces.png',24290,...clockFaceData.size]};
+ const supplemental={sky:[compact?'sky-mask-compact.png':'sky-mask.png',compact?59505:76480,compact?1536:3072,compact?660:1320],lights:[compact?'static-emission-compact.png':'static-emission.png',compact?181923:422144,staticLightData.size[0]*ratio,staticLightData.size[1]*ratio],clocks:['clock-faces.png',24290,...clockFaceData.size]};
  const definitions={...files,...supplemental},keys=[...baseKeys,...Object.keys(supplemental)];
  const total=keys.reduce((n,k)=>n+definitions[k][1],0);
  const loaded=new Map(),images=new Map();

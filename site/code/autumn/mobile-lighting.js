@@ -2,12 +2,15 @@ import {drawSoftBeam} from './fine-lighting.js';
 // Canonical mobile emitters, never the duplicated story registration entries.
 // Parked motor vehicles can be switched on in the detail panel; auto is off.
 export const mobileLights=Object.freeze(Object.fromEntries([
- ...['a01-20','a03-04','a04-02','a04-03','a05-03','a06-19','a07-18','a02-37','a03-33','a11-05','a01-17'].map(id=>[id,{type:'road',kind:'street'}]),
- ...['a01-40','a02-09','a11-01','a11-02','a11-03','a11-04','a14-14','a04-04'].map(id=>[id,{type:'parked',kind:'street'}]),
+ ...['a01-20','a03-04','a04-02','a04-03','a05-03','a06-19','a07-18','a02-37','a03-33','a11-05','a01-17','a01-40','a14-14'].map(id=>[id,{type:'road',kind:'street'}]),
+ ...['a02-09','a11-01','a11-02','a11-03','a11-04','a04-04'].map(id=>[id,{type:'parked',kind:'street'}]),
  ...['a05-04','a06-04'].map(id=>[id,{type:'rail',kind:'public'}]),
  ...['a7-leo','a02-39','a02-18','a02-19','a06-17','a06-18'].map(id=>[id,{type:'lantern',kind:'street'}]),
  ['a01-13',{type:'torch',kind:'street'}]
 ]));
+// Foreground cars are independent of the masked distant road. They keep their own lanes and identity across all 14 pages.
+export const foregroundTraffic=Object.freeze({'a01-40':{speed:78,dir:1},'a14-14':{speed:78,dir:1}});
+export function advanceForeground(g,dir,dt,speed,width,world){const left=-Math.max(width,180)-170,right=world+170,span=right-left;return left+((g-left+dir*dt*speed)%span+span)%span;}
 export function autoMobilePower(def,minute,pose,schedule){
  if(def.type==='parked')return 0;
  if(def.type==='torch'&&pose?.on)return 1; // inspection also works in daylight
@@ -38,7 +41,7 @@ export function drawVehicleEmission(ctx,key,legacy,dx,dy,w,h,power,drawBeam=beam
  }
  const a=vehicleAnchors(key,legacy);if(!a)return;
  const [[fx,fy],[rx,ry]]=a,x=dx+fx*w,y=dy+fy*h,r=Math.max(.65,Math.min(w*.04,h*.075));
- drawBeam(ctx,x,y,x+Math.min(135,w*.85),y+h*.20,h*.28,power);core(ctx,x,y,r*.85,r*.65,power);
+ drawBeam(ctx,x,y,x+Math.min(160,w*1.03),y+h*.20,h*.33,power);core(ctx,x,y,r*1.05,r*.9,power);
  core(ctx,dx+rx*w,dy+ry*h,r*.48,r*.68,power,true);
 }
 export function drawTorchEmission(ctx,x,y,tx,ty,power,scale,drawBeam=beam){

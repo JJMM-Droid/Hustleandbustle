@@ -9,7 +9,7 @@ const clamp=t=>Math.max(0,Math.min(1,t));
 const smooth=t=>{t=clamp(t);return t*t*(3-2*t);};
 // Game minutes, half-hour fades, cyclic midnight. A home night-light circuit
 // remains at low output after bedtime, rather than jumping at midnight.
-export const circuits={home:[1020,1380,.22,360],shop:[1020,1320,0,0],public:[1050,390,0,0],service:[1050,390,0,0],street:[1050,390,0,0],festival:[1050,1350,0,0],decor:[1050,360,0,0]};
+export const circuits={home:[1020,1380,.22,360],shop:[1020,1320,0,0],nightshop:[1020,420,0,0],public:[1050,390,0,0],service:[1050,390,0,0],street:[1050,390,0,0],festival:[1050,1350,0,0],decor:[1050,360,0,0]};
 export function scheduledLight(kind,minute){
  const [start,end,residual,morning]=circuits[kind];const m=((minute%1440)+1440)%1440;
  const pulse=(a,b)=>{const span=(b-a+1440)%1440,t=(m-a+1440)%1440;return t<span?smooth(t/30)*smooth((span-t)/30):0;};
@@ -26,6 +26,8 @@ export function createLightControls(){
  };
 }
 export const staticLights=data.objects;
+// Daytime fixture housing; the same geometry gets the independent emission mask at night.
+export function drawShopFixtureBodies(ctx,camera,view){for(let p=Math.max(0,Math.floor(camera/PW));p<Math.min(14,Math.ceil((camera+view)/PW));p++)for(const [l,t,w,h] of data.addedFixtures[p]??[]){const x=p*PW-camera+l;ctx.save();ctx.fillStyle='#837b65';ctx.fillRect(x,t,w,h);ctx.fillStyle='#d7ccb1';ctx.fillRect(x+1,t+1,w-2,h-2);ctx.restore();}}
 // Separate emissive surface composited AFTER diffuse light, with sprite-alpha
 // occlusion in the same draw order. It is intentionally not a reflection pass.
 export function createStaticLighting(atlas,compact,controls){

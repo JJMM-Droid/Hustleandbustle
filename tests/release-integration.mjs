@@ -74,6 +74,18 @@ for(const compact of [false,true]){
  ids.get('auClockSeek').oninput({target:{value:'1439'}});assert.equal(a.dayNight.sample().label,'23:59');ids.get('auClockPause').click();now+=1000;a.render();assert.equal(a.dayNight.sample().label,'00:05');
  a.dayNight.seekMinute(480);for(let day=0;day<3;day++){now+=240000;a.render();assert.equal(a.dayNight.sample().minute,480);}
  document.hidden=true;events.visibilitychange();const paused=a.dayNight.sample().minute;now+=123456;assert.equal(a.dayNight.sample().minute,paused);document.hidden=false;events.visibilitychange();now+=1000;assert.equal(a.dayNight.sample().minute,486);
+ // User-reported V9.1.0 defects: actual foreground movement, light output and legacy migration.
+ ids.get('auClockPause').click();a.restore(baseline);a.dayNight.seekMinute(0);
+ const traffic=['a01-40','a14-14'];const visited=new Map(traffic.map(id=>[id,new Set()]));
+ for(let i=0;i<170;i++){a.loop.step(60);for(const id of traffic){const p=a.positions.get(id),o=a.entries.find(o=>o.id===id);const page=Math.floor((p.trafficX+o.w/2)/768);if(page>=0&&page<14)visited.get(id).add(page);assert(p.moving);assert.equal(a.lighting.intensity(id),1);}}
+ for(const id of traffic)assert.equal(visited.get(id).size,14,id+' does not visit all pages');
+ for(const id of traffic){const g=a.positions.get(id).trafficX;a.seek(g-a.stats().view/2);a.render();const probe=a.lighting.mobileProbe().find(o=>o.id===id);assert(probe&&probe.power===1&&probe.dir===1,id+' emission not drawn');}
+ const movingSave=a.snapshot();a.loop.step(60);a.restore(movingSave);for(const id of traffic)assert.equal(a.positions.get(id).trafficX,movingSave.positions.find(([k])=>k===id)[1].trafficX);
+ const legacyTraffic={...baseline,states:[...baseline.states,...traffic.map(id=>[id,true])]};delete legacyTraffic.foregroundTrafficVersion;a.restore(legacyTraffic);a.dayNight.seekMinute(0);a.loop.step(60);for(const id of traffic)assert(a.positions.get(id).moving,id+' old inspect state stalls traffic');
+ a.restore(baseline);a.dayNight.seekMinute(0);for(const [id,page] of [['a13-12',12],['a14-11',13],['a14-26',13],['a14-34',13],['a01-13',0]]){a.seek(page*768+a.entries.find(o=>o.id===id).x-a.stats().view/2);a.render();assert.equal(a.lighting.intensity(id),1,id+' midnight light missing');}
+ a.seek(438-a.stats().view/2);a.render();assert(a.lighting.mobileProbe().some(p=>p.id==='a01-13'&&p.power===1&&p.target.every(Number.isFinite)));
+ a.story.replay();const sweeperPages=new Set();for(let i=0;i<360;i++){a.story.tick(1);const s=a.story.info().find(o=>o.id==='sweep');assert(!s.done);sweeperPages.add(s.page);}assert.equal(sweeperPages.size,14);
+ a.restore(baseline);ids.get('auClockPause').click();
  // Every registered click path is exercised separately from the untouched baseline.
  ids.get('auClockPause').click();a.restore(baseline);let activations=0;
  for(const o of a.entries){assert(a.activate(o.id,true),o.id);a.loop.step(1);assert.deepEqual(a.stats().errors,[],o.id);activations++;}

@@ -11,11 +11,11 @@
 住宅剖面,a01-10,储物间猫咪,tabby,v893_cat_tabby,,walk,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v893/cat_tabby_on.png,art-source/autumn/v893/cat_tabby.svg,a01-10,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 住宅剖面,a01-11,婴儿摇篮,crib,v894_crib,,toggle,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v894/crib_on.png,art-source/autumn/v894/crib.svg,a01-11,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 住宅剖面,a01-12,破裂水管,water_jet,water_jet,,jet,未标记,仍须检查内置发光像素、背景和实际画面,,art-source/autumn/water_jet.svg,a01-12,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
-住宅剖面,a01-13,检查水管的工人,walker,v897_repair_inspect,,repair,维修手电筒,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v897/repair_inspect_on.png,art-source/autumn/v897/repair_inspect.svg,a01-13,移动照明,运行时登记已核对；实际视觉仍待验收
+住宅剖面,a01-13,检查水管的工人,walker,v897_repair_inspect,,repair,维修手电筒,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v897/repair_inspect_on.png,art-source/autumn/v897/repair_inspect.svg,a01-13,移动照明,V9.1.1 手电筒及阀门检修坑局部受光
 住宅剖面,a01-14,拿工具的工人,runner,v897_repair_wrench,,repair,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v897/repair_wrench_on.png,art-source/autumn/v897/repair_wrench.svg,a01-14,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 住宅剖面,a01-15,秋季南瓜,pumpkin,v896_pumpkin,,wiggle,未标记,仍须检查内置发光像素、背景和实际画面,,art-source/autumn/v896/pumpkin.svg,a01-15,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 住宅剖面,a01-16,运送巨型南瓜,a2_pumpkin_cart,v896_pumpkin_cart,a01-16,drive,未标记,仍须检查内置发光像素、背景和实际画面,,art-source/autumn/v896/pumpkin_cart.svg,a01-16,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
-住宅剖面,a01-17,道路清扫车,sweeper,v896_sweeper,a01-17,drive,车辆灯光候选,候选；需检查有效资源/点击状态/遮挡,,art-source/autumn/v896/sweeper.svg,a01-17,移动照明,运行时登记已核对；实际视觉仍待验收
+住宅剖面,a01-17,道路清扫车,sweeper,v896_sweeper,a01-17,drive,车辆灯光候选,候选；需检查有效资源/点击状态/遮挡,,art-source/autumn/v896/sweeper.svg,a01-17,移动照明,V9.1.1 清扫车保留站点并在结束后循环
 住宅剖面,a01-18,松鼠,squirrel,v893_squirrel,a01-18,walk,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v893/squirrel_on.png,art-source/autumn/v893/squirrel.svg,a01-18,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 住宅剖面,a01-19,屋顶乌鸦,crow,v893_crow,a01-19,flap,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v893/crow_on.png,art-source/autumn/v893/crow.svg,a01-19,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 住宅剖面,a01-20,远景小车,green_car,green_car,,drive,车辆灯光候选,候选；需检查有效资源/点击状态/遮挡,,assets/transport/green_car.png,a01-20,移动照明,运行时登记已核对；实际视觉仍待验收
@@ -38,7 +38,7 @@
 住宅剖面,a01-37,庭院种子箱,a2_seed_box,a2_seed_box,,toggle,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/a2_seed_box_on.png,art-source/autumn/a2_seed_box.svg,a01-37,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 住宅剖面,a01-38,阳台灯笼,res_04,res_04,,glow,主动发光,候选；需检查有效资源/点击状态/遮挡,,assets/residence/res_04.png,a01-38,静态照明,运行时登记已核对；实际视觉仍待验收
 住宅剖面,a01-39,搬南瓜的居民,blue_walker,v892_george,a01-39,toggle,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v892/george_on.png,art-source/autumn/v892/george.svg,a01-39,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
-住宅剖面,a01-40,路边红色汽车（复用车身）,red_car,red_car,,wheel,车辆灯光候选,候选；需检查有效资源/点击状态/遮挡,,assets/transport/red_car.png,a01-40,移动照明,运行时登记已核对；实际视觉仍待验收
+住宅剖面,a01-40,循环红色汽车,red_car,red_car,,drive,车辆灯光候选,候选；需检查有效资源/点击状态/遮挡,,assets/transport/red_car.png,a01-40,移动照明,V9.1.1 前景全城循环；自动照明及旧存档迁移
 住宅剖面,a01-41,猫咪睡篮,a2_basket,a2_basket,,toggle,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/a2_basket_on.png,art-source/autumn/a2_basket.svg,a01-41,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 厨房与庭院,a02-01,上层厨房,a2_stove,v894_stove,,toggle,设备/功能发光候选,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v894/stove_on.png,art-source/autumn/v894/stove.svg,a02-01,功能设备,运行时登记已核对；实际视觉仍待验收
 厨房与庭院,a02-02,餐桌,a2_fruit_table,v894_fruit_table,,toggle,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v894/fruit_table_on.png,art-source/autumn/v894/fruit_table.svg,a02-02,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
@@ -51,7 +51,7 @@
 厨房与庭院,a02-09,小摩托车,motorcycle,motorcycle,,wheel,车辆灯光候选,候选；需检查有效资源/点击状态/遮挡,,assets/transport/motorcycle.png,a02-09,移动照明,运行时登记已核对；实际视觉仍待验收
 厨房与庭院,a02-10,黑白猫,tuxedo,v893_cat_tuxedo,a02-10,walk,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v893/cat_tuxedo_on.png,art-source/autumn/v893/cat_tuxedo.svg,a02-10,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 厨房与庭院,a02-11,吊环支架,swing,swing,,swing,未标记,仍须检查内置发光像素、背景和实际画面,,art-source/autumn/swing.svg,a02-11,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
-厨房与庭院,a02-12,树屋,treehouse,treehouse,,toggle,未标记,仍须检查内置发光像素、背景和实际画面,,assets/treehouse.png,a02-12,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
+厨房与庭院,a02-12,树屋,treehouse,treehouse,,toggle,未标记,仍须检查内置发光像素、背景和实际画面,,assets/treehouse.png,a02-12,未独立登记,V9.1.1 运行时矢量树屋及独立猫咪原画
 厨房与庭院,a02-13,桌上灯笼,festival_lantern_0,v896_lantern_0,,glow,主动发光,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v896/lantern_0_on.png,art-source/autumn/v896/lantern_0.svg,a02-13,静态照明,运行时登记已核对；实际视觉仍待验收
 厨房与庭院,a02-14,山坡风筝,kite,kite,,swing,未标记,仍须检查内置发光像素、背景和实际画面,,art-source/autumn/kite.svg,a02-14,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 厨房与庭院,a02-15,放风筝的人,walker,v892_adult,,wave,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v892/adult_on.png,art-source/autumn/v892/adult.svg,a02-15,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
@@ -418,7 +418,7 @@
 公园与牧场,a13-09,山坡自行车,bicycle,bicycle,,wheel,未标记,仍须检查内置发光像素、背景和实际画面,,assets/transport/bicycle.png,a13-09,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 公园与牧场,a13-10,湖畔鸭子,a6_duck,v893_duck,,swim,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v893/duck_on.png,art-source/autumn/v893/duck.svg,a13-10,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 公园与牧场,a13-11,湖中白天鹅,a6_swan,v893_swan,,swim,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v893/swan_on.png,art-source/autumn/v893/swan.svg,a13-11,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
-公园与牧场,a13-12,湖畔灯笼,festival_lantern_3,v896_lantern_3,,glow,主动发光,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v896/lantern_3_on.png,art-source/autumn/v896/lantern_3.svg,a13-12,静态照明,运行时登记已核对；实际视觉仍待验收
+公园与牧场,a13-12,湖畔灯笼,festival_lantern_3,v896_lantern_3,,glow,主动发光,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v896/lantern_3_on.png,art-source/autumn/v896/lantern_3.svg,a13-12,静态照明,V9.1.1 双面纸灯发光遮罩，保留原有配色
 公园与牧场,a13-13,游行小驴,donkey,v893_donkey,a06-13,walk,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v893/donkey_on.png,art-source/autumn/v893/donkey.svg,a06-13,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 公园与牧场,a13-14,灯笼游行者,walker,v892_parade_a,a02-18,walk,手提灯笼,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v892/parade_a_on.png,art-source/autumn/v892/parade_a.svg,a02-18,移动照明,运行时登记已核对；实际视觉仍待验收
 公园与牧场,a13-15,提灯儿童,waving_child,v892_child_a,a02-19,wave,手提灯笼,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v892/child_a_on.png,art-source/autumn/v892/child_a.svg,a02-19,移动照明,运行时登记已核对；实际视觉仍待验收
@@ -449,10 +449,10 @@
 湖畔咖啡厅,a14-08,咖啡厅读者,reader,v8920_seated_reader,,wave,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v8920/seated_reader_on.png,art-source/autumn/v8920/seated_reader.svg,a14-08,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 湖畔咖啡厅,a14-09,咖啡厅顾客,floral_walker,v892_shopper,,wave,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v892/shopper_on.png,art-source/autumn/v892/shopper.svg,a14-09,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 湖畔咖啡厅,a14-10,咖啡餐桌,a6_table_service,v8920_cafe_table,,toggle,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v8920/cafe_table_on.png,art-source/autumn/v8920/cafe_table.svg,a14-10,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
-湖畔咖啡厅,a14-11,栗子餐车,chestnut_cart,v8920_chestnut_cart,,wheel,设备/功能发光候选,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v8920/chestnut_cart_on.png,art-source/autumn/v8920/chestnut_cart.svg,a14-11,其他已处理,栗子餐车保留原HOT标牌
+湖畔咖啡厅,a14-11,栗子餐车,chestnut_cart,v8920_chestnut_cart,,wheel,设备/功能发光候选,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v8920/chestnut_cart_on.png,art-source/autumn/v8920/chestnut_cart.svg,a14-11,静态照明,V9.1.1 夜间招牌、摊位暖光；机械状态独立
 湖畔咖啡厅,a14-12,栗子摊主,walker,v8920_chestnut_seller,,wave,设备/功能发光候选,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v8920/chestnut_seller_on.png,art-source/autumn/v8920/chestnut_seller.svg,a14-12,其他已处理,栗子摊主本人不发光
 湖畔咖啡厅,a14-13,湖畔提琴演奏,a4_violinist,v892_shannon,a08-19,music,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v892/shannon_on.png,art-source/autumn/v892/shannon.svg,a08-19,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
-湖畔咖啡厅,a14-14,停靠的红色轿车,red_car,red_car,,inspect,车辆灯光候选,候选；需检查有效资源/点击状态/遮挡,,assets/transport/red_car.png,a14-14,移动照明,运行时登记已核对；实际视觉仍待验收
+湖畔咖啡厅,a14-14,循环红色汽车,red_car,red_car,,drive,车辆灯光候选,候选；需检查有效资源/点击状态/遮挡,,assets/transport/red_car.png,a14-14,移动照明,V9.1.1 前景全城循环；自动照明及旧存档迁移
 湖畔咖啡厅,a14-15,路边黑白猫,tuxedo,v893_cat_tuxedo,a02-10,walk,未标记,仍须检查内置发光像素、背景和实际画面,assets/autumn/v893/cat_tuxedo_on.png,art-source/autumn/v893/cat_tuxedo.svg,a02-10,未独立登记,未独立登记不代表无内置发光像素；待实机视觉复核
 湖畔咖啡厅,a14-16,灯笼游行者,walker,v892_parade_a,a02-18,walk,手提灯笼,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v892/parade_a_on.png,art-source/autumn/v892/parade_a.svg,a02-18,移动照明,运行时登记已核对；实际视觉仍待验收
 湖畔咖啡厅,a14-17,提灯儿童,waving_child,v892_child_a,a02-19,wave,手提灯笼,候选；需检查有效资源/点击状态/遮挡,assets/autumn/v892/child_a_on.png,art-source/autumn/v892/child_a.svg,a02-19,移动照明,运行时登记已核对；实际视觉仍待验收
